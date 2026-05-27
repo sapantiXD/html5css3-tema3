@@ -1,0 +1,327 @@
+/* =============================================
+   ESTILOS GENERALES
+   ============================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: Georgia, serif;
+    background: #d0d0d0;
+}
+
+#page {
+    width: 980px;
+    margin: 0 auto;
+    background: #fff;
+}
+
+/* =============================================
+   CABECERA
+   ============================================= */
+#page > header {
+    background: linear-gradient(to bottom, #1a8abf, #0d6b9a);
+    padding: 15px 20px;
+    overflow: hidden;
+}
+
+#page > header h1 {
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    font-size: 2em;
+    font-weight: bold;
+    letter-spacing: 4px;
+    position: relative;
+    padding-left: 80px;
+    line-height: 60px;
+}
+
+#page > header h1 img {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    width: 55px;
+    height: auto;
+}
+
+/* =============================================
+   BARRA DE NAVEGACIÓN PRINCIPAL
+   ============================================= */
+#page > nav {
+    background: linear-gradient(to bottom, #f5b942, #e8921e);
+    padding: 10px 0;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+#page > nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+}
+
+#page > nav > ul > li {
+    position: relative;
+    text-align: center;
+    padding: 10px 0;
+}
+
+#page > nav > ul > li > a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #c8a04a;
+    font-family: 'Courier New', monospace;
+    font-size: 1.1em;
+    letter-spacing: 2px;
+    gap: 6px;
+    text-shadow: 0 0 5px white;
+    transition: text-shadow 0.5s;
+}
+
+#page > nav > ul > li > a:hover {
+    color: #c8a04a;
+    text-shadow: 2px 2px 0px red;
+}
+
+/* Icono circular del menú */
+.nav-icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(255,255,255,0.35);
+    border: 2px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    color: #7a6530;
+}
+
+/* =============================================
+   MENÚ DESPLEGABLE (Ejercicio 4)
+   ============================================= */
+#page > nav li ul {
+    position: absolute;
+    z-index: 100;
+    list-style: none;
+    width: 100px;
+    text-align: center;
+    left: 50%;
+    margin-left: -50px;
+    top: 50px;
+    font-size: 0.85em;
+    height: 0;
+    overflow: hidden;
+    -webkit-transition: height 0.4s linear;
+    -moz-transition: height 0.4s linear;
+    -o-transition: height 0.4s linear;
+    transition: height 0.4s linear;
+}
+
+#page > nav li:hover ul { height: 120px; }
+
+#page > nav li ul li { background-color: #e34c26; }
+#page > nav li ul li:nth-child(odd) { background-color: #f06529; }
+#page > nav li ul li:hover { background-color: #ff7e42; }
+
+#page > nav li ul li:first-child {
+    border-radius: 3px 3px 0 0;
+    margin-top: 20px;
+    position: relative;
+}
+
+#page > nav li ul li:first-child:before {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    border: 5px solid transparent;
+    border-bottom-color: #e34c26;
+    left: 50%;
+    top: -10px;
+    margin-left: -5px;
+}
+
+#page > nav li ul li:last-child {
+    border-bottom-left-radius: 3px;
+    border-bottom-right-radius: 3px;
+}
+
+#page > nav li ul li a {
+    padding: 10px;
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95em;
+    text-shadow: none;
+    letter-spacing: 0;
+}
+
+#page > nav li ul li a:hover {
+    text-shadow: none;
+    color: #fff;
+}
+
+/* =============================================
+   CONTENIDO PRINCIPAL — ARTÍCULOS / MÓVILES
+   ============================================= */
+main {
+    padding: 20px;
+    min-height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 50px;
+}
+
+article {
+    position: relative;
+    margin-top: 30px;
+    width: 260px;
+}
+
+/* Rotaciones Ejercicio 2 */
+article:nth-child(1) {
+    transform: rotate(-2deg);
+    -webkit-transform: rotate(-2deg);
+    -moz-transform: rotate(-2deg);
+}
+article:nth-child(3) {
+    transform: rotate(2deg);
+    -webkit-transform: rotate(2deg);
+    -moz-transform: rotate(2deg);
+}
+
+/* Marco del teléfono */
+article .phone-frame {
+    background: #1a1a1a;
+    border-radius: 30px;
+    padding: 20px 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5),
+                inset 0 0 0 2px #333;
+    position: relative;
+}
+
+/* Barra superior del teléfono */
+article .phone-frame::before {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 6px;
+    background: #333;
+    border-radius: 3px;
+    margin: 0 auto 10px;
+}
+
+/* Pantalla del teléfono */
+article .phone-screen {
+    background: #fff;
+    padding: 12px;
+    min-height: 380px;
+    text-align: center;
+}
+
+/* Barra de estado del teléfono */
+article .status-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.55em;
+    color: #333;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    font-family: Arial, sans-serif;
+}
+
+/* Logo/imagen de tecnología */
+article .tech-logo {
+    font-size: 3.5em;
+    font-weight: 900;
+    margin: 10px 0 4px;
+    font-family: Arial Black, sans-serif;
+}
+article .tech-logo.html5  { color: #e34c26; }
+article .tech-logo.css3   { color: #1572b6; }
+article .tech-logo.js     { color: #f7df1e; background:#323330; display:inline-block; padding:0 6px; }
+
+article .tech-icon {
+    font-size: 4em;
+    margin: 8px 0;
+}
+article .tech-icon.html5  { color: #e34c26; }
+article .tech-icon.css3   { color: #1572b6; }
+article .tech-icon.js     { color: #f7df1e; }
+
+/* Título de la tecnología */
+article .tech-title {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    color: #222;
+}
+
+/* Descripción */
+article .tech-desc {
+    font-size: 0.75em;
+    line-height: 1.5;
+    color: #333;
+    text-align: center;
+}
+
+article .tech-desc strong { font-weight: bold; }
+
+/* Botones inferiores del teléfono */
+article .phone-frame::after {
+    content: '☰  ○  ↩';
+    display: block;
+    text-align: center;
+    color: #555;
+    font-size: 0.85em;
+    margin-top: 12px;
+    letter-spacing: 8px;
+}
+
+/* Header dentro del article (para la chincheta) */
+article > header {
+    position: relative;
+}
+
+/* =============================================
+   CHINCHETAS (Ejercicio 2)
+   ============================================= */
+.chincheta {
+    position: absolute;
+    width: 35px;
+    height: 49px;
+    top: -91px;
+    background-image: url('../imgs/chincheta.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 5;
+}
+
+article:nth-child(1) .chincheta { left: 199px; }
+article:nth-child(2) .chincheta { left: 120px; }
+article:nth-child(3) .chincheta { left: 30px;  }
+
+/* =============================================
+   PIE DE PÁGINA
+   ============================================= */
+#page > footer {
+    background: linear-gradient(to bottom, #1a8abf, #0d6b9a);
+    padding: 15px;
+    text-align: center;
+    color: #a0d0e8;
+    font-size: 0.8em;
+    font-style: italic;
+}
+
+#page > footer a {
+    color: #c8e8f8;
+    text-decoration: underline;
+}
